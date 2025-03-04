@@ -4,6 +4,7 @@ ruby '3.3.5'
 gem "faker"
 gem "pry"
 gem "rake"
+gem "rspec"
 gem "sinatra"
 gem "puma"
 gem "activerecord", '~> 7.1.3.2'
