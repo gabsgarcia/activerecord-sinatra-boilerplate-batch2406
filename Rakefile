@@ -34,13 +34,8 @@ db_namespace = namespace :db do
 
   desc 'migrate the database (options: VERSION=x).'
   task :migrate do
-    ActiveRecord::Migrator.migrations_paths = 'db/migrate'
-    ActiveRecord::Migration.verbose = true
-    version = ENV['VERSION'] ? ENV['VERSION'].to_i : nil
-    args = [ActiveRecord::Migrator.migrations_paths]
-    args << ActiveRecord::SchemaMigration if ActiveRecord.version.to_s >= "6.0.0"
-    ActiveRecord::MigrationContext.new(*args).migrate(version)
-    db_namespace["schema:dump"].invoke
+    require_relative "./utils"
+    FullStackChallengesUtils.rake_migrate(db_namespace, File.dirname(__FILE__))
   end
 
   desc 'Retrieves the current schema version number'
@@ -59,16 +54,17 @@ db_namespace = namespace :db do
   end
 
   namespace :schema do
-    desc 'Create a db/schema.rb file that can be portably used against any DB supported by AR'
-    task :dump do
-      require 'active_record/schema_dumper'
-      filename = 'db/schema.rb'
+     desc 'Create a db/schema.rb file that can be portably used against any DB supported by AR'
+     task :dump do
 
-      File.open(filename, "w:utf-8") do |file|
-        ActiveRecord::SchemaDumper.dump(ActiveRecord::Base.connection, file)
-      end
-    end
-  end
+       require 'active_record/schema_dumper'
+       filename = 'db/schema.rb'
+
+       File.open(filename, "w:utf-8") do |file|
+         ActiveRecord::SchemaDumper.dump(ActiveRecord::Base.connection_pool, file)
+       end
+     end
+   end
 
   private
 
