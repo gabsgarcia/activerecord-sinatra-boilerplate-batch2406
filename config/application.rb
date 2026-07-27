@@ -18,7 +18,7 @@ ActiveRecord::Base.logger = logger
 # Load all models!
 def reload!
   # can call reload! in irb to reload all models
-  Dir["#{__dir__}/../app/models/*.rb"].each { |file| load file }
+  Dir["#{__dir__}/../models/*.rb"].each { |file| load file }
 end
 
 reload!
