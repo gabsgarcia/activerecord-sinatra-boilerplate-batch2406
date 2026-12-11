@@ -1,0 +1,31 @@
+<%#
+  VIEW da página inicial (rota GET "/" no app.rb).
+  Arquivo .erb = HTML + Ruby embutido (Embedded RuBy).
+  Esta view tem acesso às variáveis de instância criadas na rota (@books).
+  Obs.: uma tag que começa com "<%#" é um COMENTÁRIO em ERB
+  (não aparece no navegador, nem no código-fonte da página).
+%>
+
+<h1>Meu app de livros </h1>
+<p> Esses são os meus livros</p>
+
+<%#
+  Diferença entre as tags ERB:
+    tag "<%"  -> EXECUTA o código Ruby, mas NÃO mostra nada na página
+    tag "<%=" -> EXECUTA o código Ruby e MOSTRA o resultado na página
+  Por isso a primeira linha abaixo não aparece no navegador e a segunda sim.
+%>
+<% Time.now %>
+<%= Time.now %>
+
+<ul>
+    <%#
+      Percorremos a lista de livros que veio do Book.all (no app.rb).
+      Usamos a tag "<%" (sem =) no each, porque só queremos executar o loop, não exibi-lo.
+      Para cada livro, criamos um link para a página dele: /books/1, /books/2...
+      Essa URL cai na rota get "/books/:id" do app.rb.
+    %>
+    <% @books.each do |book| %>
+        <li><a href="books/<%= book.id %>"><%= book.title %> </a></li>
+    <% end %>
+</ul>
